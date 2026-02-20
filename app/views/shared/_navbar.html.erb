@@ -1,0 +1,66 @@
+<nav class="bg-white border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      
+      <!-- Left side (Logo & Links) -->
+      <div class="flex">
+        <div class="shrink-0 flex items-center">
+          <%= link_to "Saasify", root_path, class: "text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600" %>
+        </div>
+        <div class="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
+          <%= link_to "Dashboard", root_path, class: "border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" %>
+          <!-- Add more links here later -->
+        </div>
+      </div>
+
+      <!-- Right side (Account Switcher & User Menu) -->
+      <div class="hidden sm:ml-6 sm:flex sm:items-center space-x-4">
+        
+        <!-- Current Account Badge / Switcher (Hover Dropdown) -->
+        <div class="relative group">
+          <button type="button" class="flex items-center text-sm font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <span class="mr-2 text-gray-500">Account:</span>
+            <span class="font-semibold"><%= Current.account.name %></span>
+            <!-- Heroicon name: solid/chevron-down -->
+            <svg class="ml-2 -mr-0.5 h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Dropdown menu, show/hide based on menu state. -->
+          <div class="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 focus:outline-none hidden group-hover:block z-10" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+            <div class="py-1" role="none">
+              <% Current.user.accounts.each do |account| %>
+                <%= button_to account_switches_path(account_id: account.id), method: :post, class: "w-full text-left #{account == Current.account ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'} block px-4 py-2 text-sm" do %>
+                  <div class="flex items-center justify-between">
+                    <span><%= account.name %></span>
+                    <% if account.personal? %>
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">Personal</span>
+                    <% else %>
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">Team</span>
+                    <% end %>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+            
+            <div class="py-1" role="none">
+              <a href="#" class="text-indigo-600 hover:text-indigo-900 hover:bg-gray-50 block px-4 py-2 text-sm font-medium" role="menuitem" tabindex="-1" id="menu-item-6">
+                + Create New Team
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Dropdown (Simple version) -->
+        <div class="ml-3 relative flex items-center gap-4 border-l border-gray-200 pl-4">
+          <div class="text-sm font-medium text-gray-700">
+            <%= Current.user.email_address %>
+          </div>
+          <%= button_to "Log out", session_path, method: :delete, class: "text-red-600 hover:text-red-900 text-sm font-medium" %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</nav>

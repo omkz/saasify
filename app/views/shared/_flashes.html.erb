@@ -1,0 +1,10 @@
+<% flash.each do |msg_type, message| %>
+  <% bg_color = msg_type == "alert" ? "bg-red-100 border-red-400 text-red-700" : "bg-green-100 border-green-400 text-green-700" %>
+  <div class="rounded-md p-4 mb-4 border <%= bg_color %>">
+    <div class="flex">
+      <div class="ml-3 text-sm font-medium">
+        <%= message %>
+      </div>
+    </div>
+  </div>
+<% end %>
