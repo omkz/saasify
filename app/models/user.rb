@@ -5,4 +5,24 @@ class User < ApplicationRecord
   has_many :accounts, through: :account_users
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  after_create :create_default_account
+
+  def personal_account
+    accounts.find_by(personal: true)
+  end
+
+  private
+
+  def create_default_account
+    account = Account.create!(
+      name: "Personal Account",
+      personal: true
+    )
+    
+    account_users.create!(
+      account: account,
+      role: "owner"
+    )
+  end
 end
