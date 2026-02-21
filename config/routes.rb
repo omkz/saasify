@@ -14,6 +14,7 @@ Rails.application.routes.draw do
 
   # Onboarding
   resource :onboarding, only: [:show, :update]
+  resource :confirmation, only: [:show, :new, :create]
 
   # Admin
   namespace :admin do

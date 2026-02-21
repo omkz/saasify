@@ -16,6 +16,10 @@ class User < ApplicationRecord
     onboarded_at.present?
   end
 
+  def confirmed?
+    confirmed_at.present?
+  end
+
   private
 
   def create_default_account
