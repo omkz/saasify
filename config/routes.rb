@@ -12,6 +12,9 @@ Rails.application.routes.draw do
   get "/invitations/:token", to: "invitations#show", as: :accept_invitation
   post "/invitations/:token", to: "invitations#accept", as: :confirm_invitation
 
+  # Onboarding
+  resource :onboarding, only: [:show, :update]
+
   # Admin
   namespace :admin do
     resource :dashboard, only: [:show]

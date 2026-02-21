@@ -12,6 +12,10 @@ class User < ApplicationRecord
     accounts.find_by(personal: true)
   end
 
+  def onboarded?
+    onboarded_at.present?
+  end
+
   private
 
   def create_default_account
