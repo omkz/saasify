@@ -3,9 +3,9 @@
 one:
   account: one
   user: one
-  role: MyString
+  role: owner
 
 two:
   account: two
   user: two
-  role: MyString
+  role: owner
