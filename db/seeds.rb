@@ -23,7 +23,8 @@ puts "Created User 2: #{user2.email_address}"
 # Create a Shared Team Account where user1 is owner and user2 is member
 team_account = Account.create!(
   name: "Acme Corp",
-  personal: false
+  personal: false,
+  stripe_customer_id: "cus_test_seed_123"
 )
 
 # Add members to the shared account
