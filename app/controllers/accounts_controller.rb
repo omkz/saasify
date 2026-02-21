@@ -17,10 +17,10 @@ class AccountsController < ApplicationController
   end
 
   def show
-    @account = Current.user.accounts.find(params[:id])
+    @account = Account.find(params[:id])
+    authorize @account
     @members = @account.account_users.includes(:user)
     @invitations = @account.invitations.pending
-    @is_owner = @account.account_users.find_by(user: Current.user)&.role == "owner"
   end
 
   private

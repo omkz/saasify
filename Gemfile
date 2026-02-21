@@ -69,3 +69,4 @@ group :test do
 end
 
 gem "stripe", "~> 18.3"
+gem "pundit"

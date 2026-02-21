@@ -2,6 +2,7 @@ class BillingPortalsController < ApplicationController
   before_action :ensure_owner
 
   def create
+    authorize Current.account, :manage_billing?
     session = Stripe::BillingPortal::Session.create({
       customer: Current.account.stripe_customer_id,
       return_url: settings_url,
@@ -13,8 +14,6 @@ class BillingPortalsController < ApplicationController
   private
 
   def ensure_owner
-    unless Current.account&.owner?(Current.user)
-      redirect_to settings_path, alert: "Only account owners can manage billing." and return
-    end
+    authorize Current.account, :manage_billing?
   end
 end

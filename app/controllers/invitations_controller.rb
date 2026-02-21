@@ -3,13 +3,15 @@ class InvitationsController < ApplicationController
 
   # GET /accounts/:account_id/invitations/new
   def new
-    @account = Current.user.accounts.find(params[:account_id])
+    @account = Account.find(params[:account_id])
+    authorize @account, :update?, policy_class: AccountPolicy
     @invitation = Invitation.new
   end
 
   # POST /accounts/:account_id/invitations
   def create
-    @account = Current.user.accounts.find(params[:account_id])
+    @account = Account.find(params[:account_id])
+    authorize @account, :update?, policy_class: AccountPolicy
     @invitation = @account.invitations.new(invitation_params)
     @invitation.invited_by = Current.user
 
