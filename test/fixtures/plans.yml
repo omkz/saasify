@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+monthly:
+  name: Monthly
+  stripe_price_id: price_test_monthly
+  amount: 2900
+  interval: month
+
+yearly:
+  name: Yearly
+  stripe_price_id: price_test_yearly
+  amount: 29000
+  interval: year

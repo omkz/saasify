@@ -1,0 +1,34 @@
+<% content_for :title, "Payment Successful!" %>
+
+<div class="px-4 py-16 sm:px-0 text-center">
+  <div class="max-w-md mx-auto">
+    <div class="flex justify-center mb-6">
+      <div class="rounded-full bg-green-100 p-5">
+        <svg class="h-16 w-16 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+    </div>
+    
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-4">
+      You're all set! 🎉
+    </h1>
+    <p class="text-lg text-gray-600 mb-2">
+      Your subscription is now active.
+    </p>
+    <p class="text-sm text-gray-500 mb-8">
+      We'll send a confirmation email shortly. This may take a few moments to reflect in your account.
+    </p>
+    
+    <% if @session_id.present? %>
+      <p class="text-xs text-gray-400 mb-6 font-mono">
+        Session: <%= @session_id %>
+      </p>
+    <% end %>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <%= link_to "Go to Dashboard", root_path, class: "inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors" %>
+      <%= link_to "View Plans", plans_path, class: "inline-flex justify-center items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-xl shadow-sm text-gray-700 bg-white hover:bg-gray-50 transition-colors" %>
+    </div>
+  </div>
+</div>

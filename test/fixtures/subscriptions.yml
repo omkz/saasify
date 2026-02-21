@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  plan: monthly
+  stripe_subscription_id: sub_test_one
+  status: active
+  current_period_end: 2027-02-21 03:40:27
+
+two:
+  account: two
+  plan: yearly
+  stripe_subscription_id: sub_test_two
+  status: active
+  current_period_end: 2027-02-21 03:40:27

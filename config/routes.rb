@@ -1,17 +1,35 @@
 Rails.application.routes.draw do
-  resources :account_switches, only: [:create]
-  get "dashboards/show"
+  # Authentication
+  resource :registration, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  # Multi-tenancy
+  resources :account_switches, only: [:create]
+  resources :accounts, only: [:new, :create, :show] do
+    resources :invitations, only: [:new, :create]
+  end
+  get "/invitations/:token", to: "invitations#show", as: :accept_invitation
+  post "/invitations/:token", to: "invitations#accept", as: :confirm_invitation
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # Settings
+  resource :settings, only: [:show]
+  resource :profile, only: [:update]
 
+  # Dashboard
+  get "dashboards/show"
   root "dashboards#show"
+
+  # Billing
+  resources :plans, only: [:index]
+  resources :checkouts, only: [:create] do
+    collection do
+      get :success
+      get :cancel
+    end
+  end
+  post "/webhooks/stripe", to: "webhooks#create", as: :stripe_webhook
+
+  # Health check
+  get "up" => "rails/health#show", as: :rails_health_check
 end
