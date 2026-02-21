@@ -1,0 +1,10 @@
+You're invited to join <%= @account.name %> on Saasify!
+
+<%= @invited_by.email_address %> has invited you to collaborate on the <%= @account.name %> team.
+
+Click the link below to accept your invitation:
+<%= @accept_url %>
+
+If you don't have a Saasify account yet, you'll be prompted to create one.
+
+This invitation was sent by <%= @invited_by.email_address %>. If you weren't expecting this, you can ignore this email.

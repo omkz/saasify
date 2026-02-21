@@ -1,0 +1,69 @@
+<% content_for :title, @account.name %>
+
+<div class="px-4 py-8 sm:px-0 max-w-3xl mx-auto">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900"><%= @account.name %></h1>
+      <p class="mt-1 text-sm text-gray-500">Team Account</p>
+    </div>
+    <% if @is_owner %>
+      <%= link_to "Invite Member", new_account_invitation_path(@account),
+          class: "inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm" do %>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Invite Member
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- Members -->
+  <section class="bg-white rounded-2xl border border-gray-200 shadow-sm mb-6">
+    <div class="px-6 py-5 border-b border-gray-100">
+      <h2 class="text-lg font-semibold text-gray-900">Members (<%= @members.count %>)</h2>
+    </div>
+    <div class="divide-y divide-gray-100">
+      <% @members.each do |membership| %>
+        <div class="px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm">
+              <%= membership.user.email_address[0].upcase %>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-gray-900 <%= 'text-indigo-600' if membership.user == Current.user %>">
+                <%= membership.user.email_address %>
+                <% if membership.user == Current.user %><span class="text-xs text-gray-400">(you)</span><% end %>
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
+            <%= membership.role == 'owner' ? 'bg-indigo-100 text-indigo-800' : 'bg-gray-100 text-gray-700' %>">
+            <%= membership.role %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Pending Invitations -->
+  <% if @invitations.any? && @is_owner %>
+    <section class="bg-white rounded-2xl border border-gray-200 shadow-sm">
+      <div class="px-6 py-5 border-b border-gray-100">
+        <h2 class="text-lg font-semibold text-gray-900">Pending Invitations (<%= @invitations.count %>)</h2>
+      </div>
+      <div class="divide-y divide-gray-100">
+        <% @invitations.each do |invitation| %>
+          <div class="px-6 py-4 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-900"><%= invitation.email %></p>
+              <p class="text-xs text-gray-500">Invited by <%= invitation.invited_by.email_address %> · <%= time_ago_in_words(invitation.created_at) %> ago</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+              Pending
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
