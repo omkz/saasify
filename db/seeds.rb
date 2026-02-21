@@ -8,7 +8,8 @@ Plan.destroy_all
 # Create a primary user (will automatically create their personal account via after_create)
 user1 = User.create!(
   email_address: "admin@example.com",
-  password: "password"
+  password: "password",
+  admin: true
 )
 puts "Created User 1: #{user1.email_address}"
 
