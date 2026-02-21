@@ -5,4 +5,11 @@ class UserMailer < ApplicationMailer
 
     mail to: @user.email_address, subject: "Confirm your email address"
   end
+
+  def password_reset(user)
+    @user = user
+    @signed_id = user.signed_id(purpose: :password_reset, expires_in: 2.hours)
+
+    mail to: @user.email_address, subject: "Reset your password"
+  end
 end

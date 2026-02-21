@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   # Authentication
   resource :registration, only: [:new, :create]
   resource :session
-  resources :passwords, param: :token
+  resources :password_resets, only: [:new, :create, :edit, :update], param: :token
 
   # Multi-tenancy
   resources :account_switches, only: [:create]
