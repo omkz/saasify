@@ -36,6 +36,7 @@ Rails.application.routes.draw do
       get :cancel
     end
   end
+  resource :billing_portal, only: [:create]
   post "/webhooks/stripe", to: "webhooks#create", as: :stripe_webhook
 
   # Health check

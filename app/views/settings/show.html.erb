@@ -42,6 +42,28 @@
     </div>
   </section>
 
+  <!-- Billing Section -->
+  <% if Current.account.owner?(Current.user) && Current.account.stripe_customer_id.present? %>
+    <section class="bg-white rounded-2xl border border-gray-200 shadow-sm mb-6">
+      <div class="px-6 py-5 border-b border-gray-100">
+        <h2 class="text-lg font-semibold text-gray-900">Billing</h2>
+        <p class="text-sm text-gray-500">Manage your subscription and invoices.</p>
+      </div>
+      <div class="px-6 py-6 flex items-center justify-between">
+        <div>
+          <% if Current.account.subscribed? %>
+            <p class="text-sm font-medium text-gray-900">Active Plan: <span class="text-indigo-600"><%= Current.account.subscription.plan.name %></span></p>
+            <p class="text-xs text-gray-500 mt-1">Next billing date: <%= Current.account.subscription.current_period_end&.strftime("%B %d, %Y") %></p>
+          <% else %>
+            <p class="text-sm text-gray-600 italic">No active subscription for this account.</p>
+          <% end %>
+        </div>
+        <%= button_to "Manage Billing", billing_portal_path, method: :post,
+            class: "px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition cursor-pointer" %>
+      </div>
+    </section>
+  <% end %>
+
   <!-- Team Accounts Section -->
   <section class="bg-white rounded-2xl border border-gray-200 shadow-sm mb-6">
     <div class="px-6 py-5 border-b border-gray-100">
