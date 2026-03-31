@@ -68,5 +68,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "stripe", "~> 18.3"
+gem "stripe", "~> 19.0"
 gem "pundit"
